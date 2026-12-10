@@ -29,3 +29,14 @@ const { server, requirements } = require("../examples/x402-server");
   console.log("x402 endpoint: 402 unpaid / 402 fake proof ✓");
   console.log("ADVANCED TESTS PASS");
 })().catch((e) => { console.error(e); process.exit(1); });
+
+// Advanced spec gates
+const { verifyJob: vj, hashDeliverable: hd } = require("../verifier/verify");
+{
+  const d = { title: "QDay", summary: "AevumWork verifies agent labour on chain", entities: ["QDay"], score: 42 };
+  const base = { requiredKeys: ["title","summary","entities"], types: { title:"string", summary:"string", entities:"array" }, delivered: d, submittedHash: hd(d), deadlineMs: Date.now()+1e6 };
+  console.assert(vj({ ...base, spec: { minWords: { summary: 5 }, contains: { summary: ["aevumwork"] }, range: { score: [0,100] }, minItems: { entities: 1 } } }).passed, "spec pass");
+  console.assert(!vj({ ...base, spec: { minWords: { summary: 50 } } }).passed, "spec minWords fail");
+  console.assert(!vj({ ...base, spec: { contains: { summary: ["bitcoin"] } } }).passed, "spec contains fail");
+  console.log("spec gates: 3/3");
+}

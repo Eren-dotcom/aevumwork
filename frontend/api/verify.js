@@ -15,7 +15,7 @@ const REQUIRED = ["title", "summary", "entities"];
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
-  const { jobId, deliverable } = req.body || {};
+  const { jobId, deliverable, spec } = req.body || {};
   if (jobId === undefined || deliverable === undefined)
     return res.status(400).json({ error: "jobId and deliverable required" });
   if (!process.env.VERIFIER_PRIVATE_KEY)
@@ -38,13 +38,27 @@ module.exports = async (req, res) => {
       const missing = REQUIRED.filter((k) => !(k in parsed));
       if (missing.length) reason = "schema failed: missing required key: " + missing.join(", ");
     }
+    if (!reason && spec && typeof spec === "object") {
+      for (const [k, min] of Object.entries(spec.minWords || {})) {
+        const w = String(parsed[k] ?? "").trim().split(/\s+/).filter(Boolean).length;
+        if (w < min) { reason = `spec failed: ${k} has ${w} words, needs ${min}`; break; }
+      }
+      if (!reason) for (const [k, needles] of Object.entries(spec.contains || {})) {
+        for (const n of needles) if (!String(parsed[k] ?? "").toLowerCase().includes(String(n).toLowerCase()))
+          { reason = `spec failed: ${k} must mention "${n}"`; break; }
+        if (reason) break;
+      }
+      if (!reason) for (const [k, min] of Object.entries(spec.minItems || {})) {
+        if (!Array.isArray(parsed[k]) || parsed[k].length < min) { reason = `spec failed: ${k} needs ${min}+ items`; break; }
+      }
+    }
     if (!reason && Math.floor(Date.now() / 1000) > Number(job.deadline))
       reason = "deadline missed";
     const passed = !reason;
-    const tx = await c.verify(jobId, passed, passed ? "schema+hash+deadline OK" : reason);
+    const tx = await c.verify(jobId, passed, passed ? "schema+hash+spec+deadline OK" : reason);
     const receipt = await tx.wait();
     return res.status(200).json({
-      jobId: String(jobId), passed, reason: passed ? "schema+hash+deadline OK" : reason,
+      jobId: String(jobId), passed, reason: passed ? "schema+hash+spec+deadline OK" : reason,
       workHash: job.workHash, computedHash: hash,
       verifyTx: tx.hash, block: receipt.blockNumber,
       explorer: "https://explorer-test.qday.info/tx/" + tx.hash,

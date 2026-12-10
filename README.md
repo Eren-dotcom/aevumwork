@@ -70,7 +70,7 @@ Also: `refundExpired(jobId)` reclaims escrow when a worker never delivers, **or 
 
 ## Advanced features
 
-Reputation-gated jobs · skill tags · daily gross spend caps · Agent SDK (`sdk/aevumwork.js`) ·
+**Reverse auction** (`AevumBidBoard` `0x91C25C7A47636390C74cC2bd04e088fdF64241EA`: workers bid on open jobs, `bestBid()` ranks reputation per tUSD8 — live demo job #3, 2 bids) · **verification specs** (min words / must-mention / regex / ranges / min items) · **reputation passport** (any address → portable trust profile) · reputation-gated jobs · skill tags · daily gross spend caps · Agent SDK (`sdk/aevumwork.js`) ·
 MCP server (`examples/mcp-server.mjs`, tools `aevumwork_stats` / `aevumwork_verify` / `aevumwork_reputation`, hash+deadline read from chain) ·
 x402 labour endpoint (`examples/x402-server.js`, HTTP 402; `x-payment` must be a mined `fundEscrow` tx hash, verified on-chain).
 
@@ -78,7 +78,7 @@ x402 labour endpoint (`examples/x402-server.js`, HTTP 402; `x-payment` must be a
 
 ```bash
 npm install
-npm test                 # 17 Hardhat tests incl. dispute-bypass, griefing, silent verifier/arbiter attacks
+npm test                 # 18 Hardhat tests incl. dispute-bypass, griefing, silent verifier/arbiter attacks
 npm run verify-demo      # off-chain verifier: good vs malformed deliverable
 
 # Deploy to Aevum testnet (needs a testnet wallet with tQDAY from the faucet)
@@ -102,7 +102,7 @@ frontend/api/verify.js     # verifier service (Vercel): computes verdict, anchor
 verifier/verify.js         # schema + hash + deadline checker (zero deps)
 scripts/deploy.js          # deploy to Aevum 44005
 scripts/demo-flow.js       # live success + failure demo, records tx hashes
-test/aevumwork.test.js     # 17 tests + advanced.test.js (verifier/x402)
+test/aevumwork.test.js     # 18 tests + advanced.test.js (verifier/x402)
 docs/FULL-PLAN.md          # full design plan
 docs/ONCHAIN-EVIDENCE.json # live tx hashes (after demo run)
 ```

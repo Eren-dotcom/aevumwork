@@ -1,0 +1,10 @@
+{
+  "bidBoard": "0x91C25C7A47636390C74cC2bd04e088fdF64241EA",
+  "jobId": 3,
+  "bids": 2,
+  "best": {
+    "worker": "0xD4F0F818C039d2834E1D1540F8F62A7Dc009B86D",
+    "price": "0.03",
+    "reputation": 100
+  }
+}

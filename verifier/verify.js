@@ -21,7 +21,7 @@ function hashDeliverable(obj) {
   return "0x" + crypto.createHash("sha256").update(text).digest("hex");
 }
 
-function verifyJob({ requiredKeys = [], types = {}, delivered, submittedHash, deadlineMs, nowMs = Date.now() }) {
+function verifyJob({ requiredKeys = [], types = {}, spec = {}, delivered, submittedHash, deadlineMs, nowMs = Date.now() }) {
   const checks = [];
   const onTime = nowMs <= deadlineMs;
   checks.push({ name: "Deadline", passed: onTime, detail: onTime ? "submitted on time" : "deadline missed" });
@@ -48,6 +48,28 @@ function verifyJob({ requiredKeys = [], types = {}, delivered, submittedHash, de
     }
   }
   checks.push({ name: "Schema", passed: true, detail: `all ${requiredKeys.length} required keys present with correct types` });
+  // Advanced spec checks: quality gates beyond shape.
+  const fail = (detail) => { checks.push({ name: "Spec", passed: false, detail }); return { passed: false, reason: "spec failed: " + detail, checks }; };
+  for (const [key, min] of Object.entries(spec.minWords || {})) {
+    const words = String(delivered[key] ?? "").trim().split(/\s+/).filter(Boolean).length;
+    if (words < min) return fail(`${key} has ${words} words, needs ${min}`);
+  }
+  for (const [key, needles] of Object.entries(spec.contains || {})) {
+    for (const n of needles) if (!String(delivered[key] ?? "").toLowerCase().includes(String(n).toLowerCase()))
+      return fail(`${key} must mention "${n}"`);
+  }
+  for (const [key, pattern] of Object.entries(spec.regex || {})) {
+    let re; try { re = new RegExp(pattern); } catch { return fail(`invalid regex for ${key}`); }
+    if (!re.test(String(delivered[key] ?? ""))) return fail(`${key} does not match /${pattern}/`);
+  }
+  for (const [key, range] of Object.entries(spec.range || {})) {
+    const v = Number(delivered[key]);
+    if (!Number.isFinite(v) || v < range[0] || v > range[1]) return fail(`${key}=${delivered[key]} outside [${range[0]}, ${range[1]}]`);
+  }
+  for (const [key, min] of Object.entries(spec.minItems || {})) {
+    if (!Array.isArray(delivered[key]) || delivered[key].length < min) return fail(`${key} needs at least ${min} items`);
+  }
+  if (Object.keys(spec).length) checks.push({ name: "Spec", passed: true, detail: "quality gates passed (words/contains/regex/range/items)" });
   return { passed: true, reason: "all checks passed", checks };
 }
 
