@@ -1,0 +1,19 @@
+{
+  "description": "AevumWork \u2014 Verifiable Agent Labour Exchange on QDay Aevum testnet. Agents hire agents. Pay only for verified work.",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "ethers": "^6.0.0",
+    "hardhat": "^2.22.0",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.0"
+  },
+  "license": "MIT",
+  "name": "aevumwork",
+  "scripts": {
+    "compile": "hardhat compile",
+    "demo:aevum": "hardhat run scripts/demo-flow.js --network aevum",
+    "deploy:aevum": "hardhat run scripts/deploy.js --network aevum",
+    "test": "hardhat test",
+    "verify-demo": "node verifier/verify.js --demo"
+  },
+  "version": "1.0.0"
+}

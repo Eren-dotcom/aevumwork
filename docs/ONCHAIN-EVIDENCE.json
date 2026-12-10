@@ -1,0 +1,21 @@
+{
+  "contract": "0x29A7ee0EE6f6d2E05f893713F08DC2e77ef2C4e7",
+  "deployTx": "0x70d6e9312ba663388841d73e2213701e081af09793756acd72ed5920e36fc093",
+  "txs": {
+    "fundWorkerGas": "0x0e54895cde12172e0cdf91805297f35db8b0f2ca27bbc630c86abcdf547bd3c0",
+    "success:postJob": "0x6ee061c806366c35968fbefcdb5099d3d468644dc75026a6a106fa8ba7544d07",
+    "success:selectWorker": "0x039df9f853c81178fe9d463974e484c43957acb87336618f93fee759d1f31151",
+    "success:approveExact": "0xa647fccec7356e745670f09ccd7154ef9b7be8fce54fb28ab193fbedc4c82586",
+    "success:fundEscrow": "0x2a61d222c6fc1277de4cca2ac98126185ddac2cfacadb5ebe4acbcdf0e47881b",
+    "success:submitWork": "0x3798828d62d73a05e3bb252f0178e492f37697df170995a377dd58a5856d3b43",
+    "success:verify": "0x275853b6ed731887bb979f703fa0e9a4fe2633ba2265d48cbe9fdaaf36856078",
+    "success:release": "0xecaa0ee46145f59123cad9f926aedb3ff23a5e895bc0051a91c6e7071b0eb3de",
+    "failure:postJob": "0x7e2e80993fe9fbc68ab957822835f8d1dfc80b623c675fd99264740ac3f5cd29",
+    "failure:selectWorker": "0xce4561301f7dd1fda3d5b5d363fe9f88137d927030aec6ad4a0e54dac82fd92c",
+    "failure:approveExact": "0xa5dc347463a9a53255ea9717939fe6073a9ca2e60f38b2dce284bfd5c06cc167",
+    "failure:fundEscrow": "0xc8022abf35a4c307d052ba6ade4a6346b2c01f1dfdb70212cb2fe6c84fc57dfa",
+    "failure:submitWork": "0x45af25e0c6e3723ef900f1a694b45df35eb65829734684c10f6dd3b7bfa47cd1",
+    "failure:verify": "0x16a84a310db0ebd06d58e0fbc051c84f3fc4140b1114a26a4a7debd979286a79",
+    "failure:refund": "0x616d5893ae19f329952af4a9cdae14a1a66087774e679de1d0ca808e50c82321"
+  }
+}

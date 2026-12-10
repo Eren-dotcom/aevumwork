@@ -1,0 +1,31 @@
+{
+  "contract": "0x6110d0679B415882A1EdFea9919E2B2742A22DFa",
+  "worker": "0xC4418838737BcC59Dd77e02cAe64e0c7b8af2616",
+  "arbiter": "0x6D6aF5f7cE5FF73c27559e1CD24A705790F52f9a",
+  "txs": {
+    "fundWorkerGas": "0x9f52c95bf7692e3457c90ccff38e877e5333412a5eabe65b23c5e52ec575a2d6",
+    "setArbiterNeutral": "0x4d8fd77117e2297fa37d7ff1a714dacca4f93c99a7857a167ca4d9999a958d27",
+    "registerWorkerSkillJson": "0x99b878cc49de88e29387f71de76ed04762dbb347fefd9c76da8eb11ea8b84ceb",
+    "success-0.10:postJob": "0xa967de69e7a76926625ae03dc869181f33693084fcf62995df19fb70ba061caa",
+    "success-0.10:selectWorker": "0xc60b9a99b518e45892b3ca274e2f464240ea9a66f2816d46818ca7e4a5e2161f",
+    "success-0.10:acceptJob": "0x0f8933817007df7e7ca2f28a8c7009343c534a01c91433c6e76a4e6fc22ce778",
+    "success-0.10:approveExact": "0x6180c42ac0875c74e51a56c439faf402026b1947a8fb657f248876df2aeb89ff",
+    "success-0.10:fundEscrow": "0xf15444ab12258092902febd8be5cd5d410c6523b6abc7a5ea793005a03214f39",
+    "success-0.10:submitWork": "0xeb0196e2ac7dba2842ed194dfc68323c9e482c2132a0f7bd057a2d5477896b35",
+    "success-0.10:verify": "0x74b427f35f21c9d8f8036417563b12da63ca9d190ac30dd4c050e54671575bc3",
+    "success-0.10:release": "0x471b4ab988ad7e06e4052f6427936c094344c58d96611edd855a555f3604eb97",
+    "failure-0.05:postJob": "0x12433a73b577ded7c7a3dc12ae623e5ae7527f6ade6b8c4f0d97adb1409225fd",
+    "failure-0.05:selectWorker": "0x4492a0eeb32db3c81e692d6dfbb5617d26bbcdf1efc1cc5ea1cdb38d12444393",
+    "failure-0.05:acceptJob": "0x80695ad8e0cdda5abc5606c7b564f5ffb19e33b136ebe4a4191cf743d3ec0bb0",
+    "failure-0.05:approveExact": "0xb5c0a39e4d73507fb9bfe60c0c8d5c315a0e6263d370b7b756da31813b795620",
+    "failure-0.05:fundEscrow": "0xe9a14660a3992b0e8a001b5aa775c7bc863e57d8e5c54b35537b6e195489236d",
+    "failure-0.05:submitWork": "0x250d60556d598239d227d0cf9ed428ba2abad2f8ed3e8d8aeeed22f0bde52798",
+    "failure-0.05:verify": "0xa81b08011f2bc78de5b8a1dc4772b7ccd167eef0b975f26edd26a31086238dcd"
+  },
+  "final": {
+    "jobs": 2,
+    "locked": "0.05",
+    "paid": "0.1",
+    "workerRep": 105
+  }
+}
