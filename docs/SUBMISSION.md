@@ -33,7 +33,7 @@ Honest limit: in this build the verifier is the principal's checker service. Pro
 - GitHub: https://github.com/Eren-dotcom/aevumwork
 - Live demo: https://aevumwork-ee6233869-8218.vercel.app
 - Contract (Aevum 44005): 0x6110d0679B415882A1EdFea9919E2B2742A22DFa — https://explorer-test.qday.info/address/0x6110d0679B415882A1EdFea9919E2B2742A22DFa
-- Demo video: TBD
+- Demo video: https://youtu.be/HFcj_hrRGN4
 - v3 deploy tx 0xffbdb542be1194ed478aa1fc9e8045ff1cb9d77447ac633eaa3611b9ea5e96f2 · v3 success release tx 0x471b4ab988ad7e06e4052f6427936c094344c58d96611edd855a555f3604eb97 · v3 failure verify tx 0xa81b08011f2bc78de5b8a1dc4772b7ccd167eef0b975f26edd26a31086238dcd · full evidence docs/ONCHAIN-EVIDENCE-V3.json (v2: 40 txs in ONCHAIN-EVIDENCE-V2.json)
 
 ## Tech
